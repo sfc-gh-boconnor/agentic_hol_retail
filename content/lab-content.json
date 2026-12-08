@@ -1,0 +1,1426 @@
+{
+ "industries": [
+  {
+   "id": "rt",
+   "title": "Retail and Consumer Goods",
+   "summary": "Stores and online: shopper loyalty, store performance, product reviews and customer voice, lapsing customers and governed shopper data.",
+   "business": [
+    "Stores",
+    "Online",
+    "Every business"
+   ],
+   "accent": "#29B5E8",
+   "codePrefix": "RT-",
+   "tracks": {
+    "da": "Data Analyst",
+    "ds": "Data Scientist",
+    "ai": "AI Builder",
+    "gov": "Governance"
+   },
+   "install": {
+    "steps": [
+     {
+      "name": "Retail: shoppers, stores, products, baskets",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Retail: product reviews written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Retail: receipt images",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Retail: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "minutes": 1.3,
+    "aiCalls": 600,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
+    "demo": "generate/05_demo.sql"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Loyalty members",
+        "detail": "20,000 synthetic shoppers",
+        "modules": [
+         "RT-C0"
+        ]
+       },
+       {
+        "name": "Baskets",
+        "detail": "400,000 store and online orders",
+        "modules": [
+         "RT-C0",
+         "RT-DS1"
+        ]
+       },
+       {
+        "name": "Reviews and receipts",
+        "detail": "AI-written reviews, receipt images",
+        "modules": [
+         "RT-DA1",
+         "RT-AI1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "AI SQL on text and images",
+      "items": [
+       {
+        "name": "Review insights",
+        "detail": "sentiment, topic and issues per review",
+        "modules": [
+         "RT-DA1"
+        ]
+       },
+       {
+        "name": "Receipt fields",
+        "detail": "store, total and items read from images",
+        "modules": [
+         "RT-AI1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition of sales",
+      "items": [
+       {
+        "name": "Semantic view",
+        "detail": "sales, baskets, members by store and channel",
+        "modules": [
+         "RT-DA2"
+        ]
+       },
+       {
+        "name": "Lapsing members",
+        "detail": "a model scores who is about to stop shopping",
+        "modules": [
+         "RT-DS1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for store and marketing teams",
+      "items": [
+       {
+        "name": "Store assistant agent",
+        "detail": "sales questions and receipt checks in plain English",
+        "modules": [
+         "RT-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Shopper data protected by role",
+     "icon": "ShieldCheck",
+     "detail": "contact details masked for analysts, consent respected for marketing",
+     "modules": [
+      "RT-GOV1"
+     ]
+    },
+    "intro": "Shoppers, stores, products and baskets are generated in the account at install, then every persona works from one governed copy: analysts, data scientists, AI builders and governance.",
+    "points": [
+     {
+      "title": "One copy of the shopper",
+      "body": "Loyalty, baskets and reviews join on the member number, so every team sees the same customer."
+     },
+     {
+      "title": "Unstructured data is just more data",
+      "body": "Reviews and receipt images sit beside the tables and are queried with AI SQL, not exported to another tool."
+     },
+     {
+      "title": "The semantic view is the shared language",
+      "body": "Sales, baskets and lapsing members are defined once and reused by Analyst, agents and dashboards."
+     },
+     {
+      "title": "Personal data is protected where it lives",
+      "body": "Contact details are masked by role, so the same table is safe for analysts and marketers."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Store and regional managers",
+      "detail": "what is selling and what shoppers say"
+     },
+     {
+      "name": "Loyalty and CRM teams",
+      "detail": "members about to lapse"
+     },
+     {
+      "name": "Analysts and data scientists",
+      "detail": "semantic views, notebooks, models"
+     },
+     {
+      "name": "Privacy and governance",
+      "detail": "consent and shopper data"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Stores and online orders",
+      "detail": "baskets, products, stores",
+      "modules": [
+       "RT-C0"
+      ]
+     },
+     {
+      "name": "Loyalty programme",
+      "detail": "members and consent",
+      "modules": [
+       "RT-C0",
+       "RT-GOV1"
+      ]
+     },
+     {
+      "name": "Reviews",
+      "detail": "what shoppers write",
+      "modules": [
+       "RT-DA1"
+      ]
+     },
+     {
+      "name": "Receipt images",
+      "detail": "scanned receipts",
+      "modules": [
+       "RT-AI1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Store assistant agent",
+       "detail": "answers about baskets and receipts",
+       "modules": [
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "RT-C0",
+        "RT-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Sales semantic view",
+       "detail": "one definition of sales, baskets and members",
+       "modules": [
+        "RT-DA2"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "review sentiment and topics; receipt fields from images",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Lapse model",
+       "detail": "members likely to stop shopping",
+       "modules": [
+        "RT-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "RT-DA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "RT-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Retail tables",
+       "detail": "shoppers, stores, products, baskets",
+       "modules": [
+        "RT-C0"
+       ]
+      },
+      {
+       "name": "Review and receipt files",
+       "detail": "text and images in the account",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "review insights and receipt fields",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask shopper contact details",
+      "detail": "email and phone masked by role",
+      "modules": [
+       "RT-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "rows only for members who opted in",
+      "modules": [
+       "RT-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Suppliers and brands",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Data Analyst": {
+     "blurb": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English.",
+     "modules": [
+      "RT-C0",
+      "RT-DA1",
+      "RT-DA2"
+     ]
+    },
+    "Data Scientist": {
+     "blurb": "Find the loyalty members about to stop shopping, and explain why, before marketing spends on the wrong people.",
+     "modules": [
+      "RT-C0",
+      "RT-DS1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a store assistant that answers sales questions and reads receipt images, on the same governed data.",
+     "modules": [
+      "RT-C0",
+      "RT-DA2",
+      "RT-AI1"
+     ]
+    },
+    "Governance": {
+     "blurb": "Let analysts work with shopper data without seeing contact details, and prove marketing only reaches members who consented.",
+     "modules": [
+      "RT-C0",
+      "RT-GOV1"
+     ]
+    }
+   },
+   "useCases": [
+    "rt-review-fixes",
+    "rt-win-back",
+    "rt-store-manager-answers"
+   ],
+   "ui": {
+    "appTitle": "Retail and Consumer Goods Lab Companion",
+    "eyebrow": "Hands-on lab · Retail and Consumer Goods",
+    "welcome": {
+     "headline": "What if every store and shopper could answer back?",
+     "intro": [
+      "In the next few hours you'll turn shopper, store and review data into what usually takes a team weeks: loyalty insight, a trusted view of store sales and an assistant a store manager can question in plain English.",
+      "Everything runs in your own Snowflake account on synthetic retail data, generated at install. No real shoppers, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Know your shoppers",
+      "text": "Find who is about to lapse and what the loyalty tiers are really worth, from one governed copy of the data."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the reviews",
+      "text": "Cortex Code and AI SQL turn thousands of reviews and receipts into topics, sentiment and totals."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build an assistant a store manager can ask about sales or a single basket."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Shopper identifiers are masked by role, and each team sees only the consented data it should."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Data Analyst",
+       "modules": "RT-DA1, RT-DA2",
+       "label": "What you'll do:",
+       "text": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "RT-DS1",
+       "label": "What you'll do:",
+       "text": "Find the loyalty members about to stop shopping, and explain why, before marketing spends on the wrong people."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "RT-DA2, RT-AI1",
+       "label": "What you'll do:",
+       "text": "Build a store assistant that answers sales questions and reads receipt images, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "RT-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with shopper data without seeing contact details, and prove marketing only reaches members who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with RT-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your business",
+    "pathwayIntro": "Start with RT-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "retail_shop",
+       "name": "Retail Shop",
+       "business": "Every business",
+       "schema": "AIHOL.RETAIL_SHOP",
+       "summary": "6 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "RT_CUSTOMERS",
+         "grain": "one row per loyalty member",
+         "rows": 20000
+        },
+        {
+         "name": "RT_STORES",
+         "grain": "one row per store",
+         "rows": 60
+        },
+        {
+         "name": "RT_PRODUCTS",
+         "grain": "one row per product",
+         "rows": 800
+        },
+        {
+         "name": "RT_ORDERS",
+         "grain": "one row per basket",
+         "rows": 400000
+        },
+        {
+         "name": "RT_REVIEWS",
+         "grain": "one row per product review (AI written)",
+         "rows": 600
+        },
+        {
+         "name": "RT_RECEIPTS",
+         "grain": "one PNG receipt per sampled basket",
+         "rows": 120
+        }
+       ],
+       "modules": [
+        "RT-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "Retail on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: one definition of sales, where it comes from, and the shoppers going quiet before they leave.",
+    "leader": {
+     "headline": "See the finished retail data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of sales, channels and shoppers about to lapse. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One version of the last 90 days",
+      "story": [
+       "Finance, trading and stores each had their own sales number.",
+       "Now one definition of sales sits under every report and every AI answer."
+      ],
+      "sql": "SELECT SALES_90D, BASKETS_90D, ACTIVE_MEMBERS_90D, ONLINE_SHARE FROM AIHOL_DEMO.RT.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "SALES_90D",
+         "label": "Sales, last 90 days",
+         "format": "gbp"
+        },
+        {
+         "column": "BASKETS_90D",
+         "label": "Baskets",
+         "format": "number"
+        },
+        {
+         "column": "ACTIVE_MEMBERS_90D",
+         "label": "Members who shopped",
+         "format": "number"
+        },
+        {
+         "column": "ONLINE_SHARE",
+         "label": "Online share of baskets",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "RT-C0",
+       "RT-DA2"
+      ],
+      "outcome": "The weekly trading meeting starts from the same number, not a debate about whose is right."
+     },
+     {
+      "id": "regions",
+      "title": "Where the sales come from",
+      "story": [
+       "Regional managers wait days for a cut of sales by region.",
+       "Anyone can ask in plain English and get the answer from the governed definition."
+      ],
+      "sql": "SELECT REGION, SALES_90D FROM AIHOL_DEMO.RT.DEMO_SALES_BY_REGION ORDER BY SALES_90D DESC",
+      "view": {
+       "type": "bar",
+       "x": "REGION",
+       "y": "SALES_90D",
+       "label": "Sales in the last 90 days, by region",
+       "format": "gbp"
+      },
+      "took": [
+       "RT-DA2"
+      ],
+      "outcome": "Questions about performance are answered in the meeting, not the week after."
+     },
+     {
+      "id": "channels",
+      "title": "Store and online, month by month",
+      "story": [
+       "The online and store teams report on different systems.",
+       "Both channels now sit side by side on one copy of the data."
+      ],
+      "sql": "SELECT MONTH, CHANNEL, SALES FROM AIHOL_DEMO.RT.DEMO_MONTHLY_SALES ORDER BY MONTH, CHANNEL",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "SALES",
+       "series": "CHANNEL",
+       "label": "Monthly sales by channel",
+       "format": "gbp"
+      },
+      "took": [
+       "RT-C0",
+       "RT-DA2"
+      ],
+      "outcome": "Channel decisions are made on the whole picture of the shopper."
+     },
+     {
+      "id": "going-quiet",
+      "title": "The shoppers going quiet",
+      "story": [
+       "By the time a member is counted as lost, the chance to win them back has gone.",
+       "The lab's model spots the pattern early: Bronze members who only shop online go quiet far more often.",
+       "That tells the CRM team exactly whom to call first."
+      ],
+      "sql": "SELECT SEGMENT, QUIET_SHARE FROM AIHOL_DEMO.RT.DEMO_LAPSE_BY_SEGMENT ORDER BY QUIET_SHARE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "QUIET_SHARE",
+       "label": "Share of members with no basket in the last 120 days",
+       "format": "percent"
+      },
+      "took": [
+       "RT-DS1"
+      ],
+      "outcome": "Win-back offers go to the members most likely to leave, before they do."
+     },
+     {
+      "id": "shopper-voice",
+      "title": "What shoppers complain about",
+      "story": [
+       "Hundreds of reviews arrive and nobody has time to read them.",
+       "AI reads every one and groups them by topic, so the worst problems rise to the top.",
+       "The product team sees where stars are lost."
+      ],
+      "sql": "SELECT TOPIC, LOW_STAR_SHARE, REVIEWS FROM AIHOL_DEMO.RT.DEMO_REVIEW_TOPICS ORDER BY LOW_STAR_SHARE DESC",
+      "view": {
+       "type": "bar",
+       "x": "TOPIC",
+       "y": "LOW_STAR_SHARE",
+       "label": "Share of reviews with 2 stars or fewer, by topic",
+       "format": "percent"
+      },
+      "took": [
+       "RT-DA1"
+      ],
+      "outcome": "Fixes are aimed at the topics that cost the most stars."
+     },
+     {
+      "id": "consent",
+      "title": "Contact only who agreed",
+      "story": [
+       "Marketing wants every member; the rules allow only those who opted in.",
+       "Consent is held once and enforced in every query, report and AI answer.",
+       "Restricted users see masked contact details."
+      ],
+      "sql": "SELECT TIER, MEMBERS, CAN_CONTACT, CONSENT_SHARE FROM AIHOL_DEMO.RT.DEMO_CONSENT_BY_TIER ORDER BY TIER",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "TIER",
+         "label": "Loyalty tier",
+         "format": "text"
+        },
+        {
+         "column": "MEMBERS",
+         "label": "Members",
+         "format": "number"
+        },
+        {
+         "column": "CAN_CONTACT",
+         "label": "Can be contacted",
+         "format": "number"
+        },
+        {
+         "column": "CONSENT_SHARE",
+         "label": "Consent rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "RT-GOV1"
+      ],
+      "outcome": "Campaigns reach the members who agreed, and the audit trail shows it."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "RT-C0",
+   "title": "Tour the retail data estate",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The retail data is generated in this account at install (`AIHOL.RETAIL_SHOP`)",
+   "optional": "",
+   "question": "What does a retailer know about its shoppers, stores and products, and where does it live?",
+   "build": [
+    "A one-page picture of the retail data: shoppers, stores, products, baskets and reviews",
+    "Sales by region and channel for the last 90 days"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the retailer holds",
+     "body": "**Tip:** every shopper is synthetic, generated at install. The emails use reserved example domains and the phone numbers are reserved for drama, so none belongs to a real person.",
+     "where": "",
+     "prompt": "Describe the retail data in AIHOL.RETAIL_SHOP: RT_STORES, RT_PRODUCTS, RT_CUSTOMERS, RT_ORDERS and RT_REVIEWS, plus the receipt images on stage @AIHOL.RETAIL_SHOP.RT_RECEIPTS. Give row counts, the key columns and how the tables join. Don't ask which database to use.",
+     "sql": "",
+     "expect": "60 stores, 800 products, 20,000 loyalty members, 400,000 baskets, 600 reviews and 120 receipt images",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See where the money is",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.RETAIL_SHOP.RT_ORDERS joined to RT_STORES, show baskets and sales in pounds for the last 90 days up to 30 November 2026, by store region and channel (online baskets have no store, so label their region Online). Sort by sales, highest first.",
+     "sql": "",
+     "expect": "one row per region and channel, with Online among the largest",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "rt",
+   "sqlPath": "industries/rt/core/C0_tour.sql",
+   "sql": "-- RT-C0 answer key: the retail data estate in one look\nSELECT 'RT_STORES' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.RETAIL_SHOP.RT_STORES\nUNION ALL SELECT 'RT_PRODUCTS', COUNT(*) FROM AIHOL.RETAIL_SHOP.RT_PRODUCTS\nUNION ALL SELECT 'RT_CUSTOMERS', COUNT(*) FROM AIHOL.RETAIL_SHOP.RT_CUSTOMERS\nUNION ALL SELECT 'RT_ORDERS', COUNT(*) FROM AIHOL.RETAIL_SHOP.RT_ORDERS\nUNION ALL SELECT 'RT_REVIEWS', COUNT(*) FROM AIHOL.RETAIL_SHOP.RT_REVIEWS;\n\n-- Sales by region and channel, last 90 days\nSELECT COALESCE(s.REGION, 'Online') AS REGION, o.CHANNEL, COUNT(*) AS BASKETS, ROUND(SUM(o.BASKET_VALUE)) AS SALES_GBP\n  FROM AIHOL.RETAIL_SHOP.RT_ORDERS o LEFT JOIN AIHOL.RETAIL_SHOP.RT_STORES s USING (STORE_ID)\n WHERE o.ORDERED_AT >= DATEADD(day, -90, '2026-11-30'::DATE)\n GROUP BY 1, 2 ORDER BY SALES_GBP DESC;\n"
+  },
+  {
+   "code": "RT-DA1",
+   "title": "Find what shoppers complain about",
+   "persona": "Data Analyst",
+   "minutes": 30,
+   "prerequisites": "RT-C0",
+   "optional": "",
+   "question": "What are shoppers unhappy about in their reviews, and which products need fixing first?",
+   "build": [
+    "Table `ANALYTICS.RT_REVIEW_INSIGHTS`: sentiment and a topic for every review, written by AI SQL",
+    "A ranked list of the products with the most negative reviews, and the reason in shoppers' own words"
+   ],
+   "steps": [
+    {
+     "title": "Score every review once",
+     "body": "**Tip:** score once into a table, then query it as often as you like. Running AI functions again on the same text spends credits again.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS from all 600 reviews in AIHOL.RETAIL_SHOP.RT_REVIEWS, with REVIEW_ID, PRODUCT_ID, STARS, REVIEW_TEXT, SENTIMENT from AI_SENTIMENT (the overall label) and TOPIC from AI_CLASSIFY with these labels: quality, value for money, delivery, size or fit, packaging, availability in store, staff help, returns. Don't ask which source to use.",
+     "sql": "",
+     "expect": "600 rows, each with a sentiment and one topic",
+     "checkId": "rt_da1_insights",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check AI against the answer key",
+     "body": "**Tip:** this pack's reviews were written by AI from known facts, so you can measure accuracy. With your own data you'd sample and label a few hundred by hand.",
+     "where": "",
+     "prompt": "In AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS, compare TOPIC with GENERATED_TOPIC in AIHOL.RETAIL_SHOP.RT_REVIEWS (the topic each review was written about). Show the share that match overall and by topic.",
+     "sql": "",
+     "expect": "most topics match; reviews that cover two topics are where AI and the key disagree",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Rank the products to fix",
+     "body": "",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS joined to AIHOL.RETAIL_SHOP.RT_PRODUCTS, list the 10 products with the most negative reviews, with category, negative count, the most common topic, and one sentence from AI_AGG summarising what shoppers say is wrong.",
+     "sql": "",
+     "expect": "10 products, each with a plain-English reason such as late delivery or poor packaging",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "rt",
+   "track": "Data Analyst",
+   "sqlPath": "industries/rt/modules/rt-da1_customer_voice/rt-da1.sql",
+   "sql": "-- RT-DA1 answer key\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS AS\nSELECT REVIEW_ID, PRODUCT_ID, STARS, REVIEW_TEXT,\n       AI_SENTIMENT(REVIEW_TEXT):categories[0]:sentiment::VARCHAR AS SENTIMENT,\n       AI_CLASSIFY(REVIEW_TEXT, ['quality', 'value for money', 'delivery', 'size or fit', 'packaging',\n                                 'availability in store', 'staff help', 'returns']):labels[0]::VARCHAR AS TOPIC\n  FROM AIHOL.RETAIL_SHOP.RT_REVIEWS;\n\n-- accuracy against the topic each review was written about\nSELECT ROUND(AVG(IFF(i.TOPIC = r.GENERATED_TOPIC, 1, 0)) * 100, 1) AS PCT_MATCH\n  FROM AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS i JOIN AIHOL.RETAIL_SHOP.RT_REVIEWS r USING (REVIEW_ID);\n\n-- products to fix first\nSELECT p.PRODUCT_NAME, p.CATEGORY, COUNT(*) AS NEGATIVE_REVIEWS, MODE(i.TOPIC) AS MAIN_TOPIC,\n       AI_AGG(i.REVIEW_TEXT, 'In one sentence, what do shoppers say is wrong with this product?') AS WHAT_IS_WRONG\n  FROM AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS i JOIN AIHOL.RETAIL_SHOP.RT_PRODUCTS p USING (PRODUCT_ID)\n WHERE i.SENTIMENT = 'negative'\n GROUP BY 1, 2 ORDER BY NEGATIVE_REVIEWS DESC LIMIT 10;\n"
+  },
+  {
+   "code": "RT-DA2",
+   "title": "Give the business one definition of sales",
+   "persona": "Data Analyst",
+   "minutes": 30,
+   "prerequisites": "RT-C0",
+   "optional": "",
+   "question": "Can a store manager ask \"how did my region do last month?\" in plain English and get the same number finance reports?",
+   "build": [
+    "Semantic view `ANALYTICS.RT_SALES_SV`: sales, baskets and members by store, region, channel, category and month",
+    "Answers in plain English from Cortex Analyst, on that one definition"
+   ],
+   "steps": [
+    {
+     "title": "Define sales once",
+     "body": "",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.RT_SALES_SV over AIHOL.RETAIL_SHOP: logical tables orders (RT_ORDERS, key ORDER_ID), stores (RT_STORES, key STORE_ID), products (RT_PRODUCTS, key PRODUCT_ID) and members (RT_CUSTOMERS, key CUSTOMER_ID), with orders joined to stores on STORE_ID, to products on LEAD_PRODUCT_ID and to members on CUSTOMER_ID. Dimensions: region, store_name, format, channel, category, loyalty_tier, order_month (month of ORDERED_AT). Metrics: sales (sum of BASKET_VALUE), baskets (count of orders), average_basket (sales divided by baskets), active_members (distinct CUSTOMER_ID). Add synonyms such as revenue for sales. Don't ask which source to use.",
+     "sql": "",
+     "expect": "the semantic view created, with 4 tables, 7 dimensions and 4 metrics",
+     "checkId": "rt_da2_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it a question",
+     "body": "",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.RT_SALES_SV, what were sales and average basket by region in November 2026, highest first?",
+     "sql": "",
+     "expect": "one row per region; online baskets show no store region",
+     "checkId": "rt_da2_semantic_query",
+     "pasteInto": ""
+    },
+    {
+     "title": "Prove it matches the raw data",
+     "body": "**Tip:** this is why a semantic view matters: Analyst, agents and dashboards all use this definition, so nobody's numbers drift.",
+     "where": "",
+     "prompt": "Check that RT_SALES_SV's November 2026 sales total equals SUM(BASKET_VALUE) from AIHOL.RETAIL_SHOP.RT_ORDERS for that month, and show both numbers.",
+     "sql": "",
+     "expect": "the two totals are identical",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "rt",
+   "track": "Data Analyst",
+   "sqlPath": "industries/rt/modules/rt-da2_ask_store_sales/rt-da2.sql",
+   "sql": "-- RT-DA2 answer key\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.RT_SALES_SV\n  TABLES (\n    orders AS AIHOL.RETAIL_SHOP.RT_ORDERS PRIMARY KEY (ORDER_ID) WITH SYNONYMS = ('baskets', 'transactions') COMMENT = 'One row per basket, store or online',\n    stores AS AIHOL.RETAIL_SHOP.RT_STORES PRIMARY KEY (STORE_ID) WITH SYNONYMS = ('shops') COMMENT = 'One row per store',\n    products AS AIHOL.RETAIL_SHOP.RT_PRODUCTS PRIMARY KEY (PRODUCT_ID) COMMENT = 'One row per product',\n    members AS AIHOL.RETAIL_SHOP.RT_CUSTOMERS PRIMARY KEY (CUSTOMER_ID) WITH SYNONYMS = ('customers', 'shoppers') COMMENT = 'One row per loyalty member'\n  )\n  RELATIONSHIPS (\n    order_store AS orders (STORE_ID) REFERENCES stores,\n    order_product AS orders (LEAD_PRODUCT_ID) REFERENCES products,\n    order_member AS orders (CUSTOMER_ID) REFERENCES members\n  )\n  FACTS (\n    orders.basket_value AS BASKET_VALUE\n  )\n  DIMENSIONS (\n    stores.region AS REGION, stores.store_name AS STORE_NAME, stores.format AS FORMAT,\n    orders.channel AS CHANNEL, products.category AS CATEGORY, members.loyalty_tier AS LOYALTY_TIER,\n    orders.order_month AS DATE_TRUNC('month', ORDERED_AT)\n  )\n  METRICS (\n    orders.sales AS SUM(BASKET_VALUE) WITH SYNONYMS = ('revenue', 'takings'),\n    orders.baskets AS COUNT(ORDER_ID),\n    orders.average_basket AS SUM(BASKET_VALUE) / NULLIF(COUNT(ORDER_ID), 0) WITH SYNONYMS = ('average basket value', 'ABV'),\n    orders.active_members AS COUNT(DISTINCT CUSTOMER_ID)\n  )\n  COMMENT = 'Retail sales: one definition of sales, baskets and members (RT-DA2)';\n\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.RT_SALES_SV DIMENSIONS stores.region METRICS orders.sales, orders.average_basket)\n ORDER BY SALES DESC;\n"
+  },
+  {
+   "code": "RT-DS1",
+   "title": "Find the shoppers about to stop",
+   "persona": "Data Scientist",
+   "minutes": 35,
+   "prerequisites": "RT-C0",
+   "optional": "",
+   "question": "Which loyalty members are about to stop shopping, and what gives them away, so marketing can win them back before they go?",
+   "build": [
+    "Table `ML.RT_MEMBER_FEATURES`: each member's shopping habits up to a cut-off date, and whether they then lapsed",
+    "Classification model `ML.RT_LAPSE_MODEL`, trained in SQL",
+    "Table `ML.RT_LAPSE_SCORES`: a lapse probability for every member"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.RT_MEMBER_FEATURES from AIHOL.RETAIL_SHOP.RT_ORDERS and RT_CUSTOMERS. Use 2 August 2026 as the cut-off: per CUSTOMER_ID, count baskets, total spend, average basket, the share bought online and the share on promotion before the cut-off, and LAPSED = TRUE when the member has no basket on or after the cut-off. Add LOYALTY_TIER, PREFERRED_CHANNEL, MARKETING_CONSENT and TENURE_DAYS (JOINED_ON to the cut-off). Keep members with at least one basket before the cut-off.",
+     "sql": "",
+     "expect": "20,000 members, about 1 in 6 lapsed (around 3,400)",
+     "checkId": "rt_ds1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train the model",
+     "body": "**Tip:** the pattern is built into the generated data, as a mix of two features (tier and channel), so no single feature importance shows it. Ask Cortex Code to compare average scores by LOYALTY_TIER and PREFERRED_CHANNEL to find it.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.RT_LAPSE_MODEL on AIHOL.ML.RT_MEMBER_FEATURES with target LAPSED, using BASKETS_BEFORE, SPEND_BEFORE, AVG_BASKET, ONLINE_SHARE, PROMO_SHARE, LOYALTY_TIER, PREFERRED_CHANNEL and TENURE_DAYS. Then show its evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "the model trained with an AUC around 0.78. Tenure and average basket rank highest on their own, but the scores show the real story: Bronze members who shop only online lapse about 3 times as often as everyone else (about 0.42 against 0.14)",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score every member",
+     "body": "**Important:** only contact members with MARKETING_CONSENT = TRUE. The governance module shows how to enforce that.",
+     "where": "",
+     "prompt": "Create AIHOL.ML.RT_LAPSE_SCORES with CUSTOMER_ID, LOYALTY_TIER, PREFERRED_CHANNEL, MARKETING_CONSENT and LAPSE_PROBABILITY (the probability of TRUE) from AIHOL.ML.RT_LAPSE_MODEL for every member in RT_MEMBER_FEATURES. Then show the 20 members most likely to lapse who gave marketing consent.",
+     "sql": "",
+     "expect": "a score for every member, and a win-back list of consenting members only",
+     "checkId": "rt_ds1_scored",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "rt",
+   "track": "Data Scientist",
+   "sqlPath": "industries/rt/modules/rt-ds1_lapsing_customers/rt-ds1.sql",
+   "sql": "-- RT-DS1 answer key: who is about to stop shopping (lapsing = no basket in the last 120 days)\nCREATE OR REPLACE TABLE AIHOL.ML.RT_MEMBER_FEATURES AS\nWITH cutoff AS (SELECT '2026-08-02'::DATE AS AT),   -- features up to 120 days before the end of the data\nhist AS (\n    SELECT o.CUSTOMER_ID,\n           COUNT_IF(o.ORDERED_AT < c.AT) AS BASKETS_BEFORE,\n           SUM(IFF(o.ORDERED_AT < c.AT, o.BASKET_VALUE, 0)) AS SPEND_BEFORE,\n           AVG(IFF(o.ORDERED_AT < c.AT, o.BASKET_VALUE, NULL)) AS AVG_BASKET,\n           AVG(IFF(o.ORDERED_AT < c.AT, IFF(o.CHANNEL = 'Online', 1, 0), NULL)) AS ONLINE_SHARE,\n           AVG(IFF(o.ORDERED_AT < c.AT, IFF(o.ON_PROMOTION, 1, 0), NULL)) AS PROMO_SHARE,\n           COUNT_IF(o.ORDERED_AT >= c.AT) = 0 AS LAPSED\n      FROM AIHOL.RETAIL_SHOP.RT_ORDERS o CROSS JOIN cutoff c\n     GROUP BY o.CUSTOMER_ID\n)\nSELECT h.*, m.LOYALTY_TIER, m.PREFERRED_CHANNEL, DATEDIFF(day, m.JOINED_ON, '2026-08-02') AS TENURE_DAYS, m.MARKETING_CONSENT\n  FROM hist h JOIN AIHOL.RETAIL_SHOP.RT_CUSTOMERS m USING (CUSTOMER_ID)\n WHERE h.BASKETS_BEFORE > 0;\n\n-- Train in SQL with a classification model, then score every member\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.RT_LAPSE_MODEL(\n    INPUT_DATA => SYSTEM$QUERY_REFERENCE('SELECT BASKETS_BEFORE, SPEND_BEFORE, AVG_BASKET, ONLINE_SHARE, PROMO_SHARE, LOYALTY_TIER, PREFERRED_CHANNEL, TENURE_DAYS, LAPSED FROM AIHOL.ML.RT_MEMBER_FEATURES'),\n    TARGET_COLNAME => 'LAPSED');\n\nCREATE OR REPLACE TABLE AIHOL.ML.RT_LAPSE_SCORES AS\nSELECT CUSTOMER_ID, LOYALTY_TIER, PREFERRED_CHANNEL, MARKETING_CONSENT,\n       AIHOL.ML.RT_LAPSE_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(*)):probability:\"True\"::FLOAT AS LAPSE_PROBABILITY\n  FROM AIHOL.ML.RT_MEMBER_FEATURES;\n\nCALL AIHOL.ML.RT_LAPSE_MODEL!SHOW_FEATURE_IMPORTANCE();\n"
+  },
+  {
+   "code": "RT-AI1",
+   "title": "Build a store assistant that reads receipts",
+   "persona": "AI Builder",
+   "minutes": 40,
+   "prerequisites": "RT-DA2 (the semantic view `ANALYTICS.RT_SALES_SV`), or Fast-forward `rt_sales_sv`",
+   "optional": "",
+   "question": "Can a store manager ask about sales, or check a disputed receipt, without waiting for the data team?",
+   "build": [
+    "Table `ANALYTICS.RT_RECEIPT_FIELDS`: store, total and receipt number read from 120 receipt images with AI_EXTRACT",
+    "Function `AGENTS.RT_BASKET_LOOKUP`: one basket with what its receipt says",
+    "Agent `AGENTS.RT_STORE_ASSISTANT`: sales questions through `RT_SALES_SV`, single baskets through the lookup"
+   ],
+   "steps": [
+    {
+     "title": "Start from the sales semantic view",
+     "body": "If you did RT-DA2, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Retail sales semantic view**, then **Run**.\n**Tip:** Fast-forward builds RT-DA2's semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Read the receipt images",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.RT_RECEIPT_FIELDS with one row per image on stage @AIHOL.RETAIL_SHOP.RT_RECEIPTS (use DIRECTORY): FILE_NAME (the relative path) and FIELDS from AI_EXTRACT with TO_FILE, pulling the store name, the basket total in pounds as a number, and the receipt number. Then join to AIHOL.RETAIL_SHOP.RT_RECEIPT_KEY on FILE_NAME and RT_ORDERS on ORDER_ID, and show how many extracted totals match BASKET_VALUE.",
+     "sql": "",
+     "expect": "120 receipts read; almost every total matches its basket",
+     "checkId": "rt_ai1_receipts",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent a basket lookup",
+     "body": "",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.RT_BASKET_LOOKUP(BASKET_ID VARCHAR) returning VARIANT (name the argument BASKET_ID, so it doesn't clash with the ORDER_ID column): one basket from AIHOL.RETAIL_SHOP.RT_ORDERS with its store name, value, item count, lead product name, and the total from AIHOL.ANALYTICS.RT_RECEIPT_FIELDS (via RT_RECEIPT_KEY), or an error object when there's no such basket. Test it on one basket that has a receipt.",
+     "sql": "",
+     "expect": "a JSON object for the basket, including the receipt total read by AI",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the store assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.RT_STORE_ASSISTANT with two tools: StoreSales, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.RT_SALES_SV, and BasketLookup, the function AIHOL.AGENTS.RT_BASKET_LOOKUP (input basket_id), both on warehouse AIHOL_WH. Instructions: answer briefly in pounds, use StoreSales for sales questions and BasketLookup when given a basket ID starting OR.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "rt_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which region had the highest average basket in November 2026?\"\n2. Ask about one basket ID from `RT_RECEIPT_KEY`: \"Does the receipt for this basket match what we charged?\"\n**Important:** the agent answers from the semantic view's definitions, so its sales numbers match RT-DA2.",
+     "where": "**AI & ML** > **Agents** > **RT_STORE_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "a region with its average basket, then the basket with both totals",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "rt",
+   "track": "AI Builder",
+   "sqlPath": "industries/rt/modules/rt-ai1_store_assistant/rt-ai1.sql",
+   "sql": "-- RT-AI1 answer key\n-- 1. Read the receipt images into a table, once (AI on images)\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.RT_RECEIPT_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.RETAIL_SHOP.RT_RECEIPTS', RELATIVE_PATH),\n                  {'store': 'store name', 'total': 'basket total in pounds, number only', 'receipt': 'receipt number'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.RETAIL_SHOP.RT_RECEIPTS);\n\n-- compare with the baskets the images were drawn from\nSELECT COUNT(*) AS RECEIPTS,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - o.BASKET_VALUE) < 0.01) AS TOTAL_MATCHES\n  FROM AIHOL.ANALYTICS.RT_RECEIPT_FIELDS f\n  JOIN AIHOL.RETAIL_SHOP.RT_RECEIPT_KEY k USING (FILE_NAME)\n  JOIN AIHOL.RETAIL_SHOP.RT_ORDERS o USING (ORDER_ID);\n\n-- 2. A tool that looks up one basket, for receipt queries\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.RT_BASKET_LOOKUP(BASKET_ID VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one basket with its store, lead product and what the receipt image says'\nAS\n$$\n    SELECT COALESCE(ARRAY_AGG(OBJECT_CONSTRUCT(\n               'order_id', o.ORDER_ID, 'ordered_at', o.ORDERED_AT, 'channel', o.CHANNEL, 'store', s.STORE_NAME,\n               'basket_value', o.BASKET_VALUE, 'items', o.ITEMS, 'lead_product', p.PRODUCT_NAME,\n               'receipt_total_read_by_ai', f.FIELDS:response:total))[0],\n             OBJECT_CONSTRUCT('error', 'No basket with ID ' || BASKET_ID))\n      FROM AIHOL.RETAIL_SHOP.RT_ORDERS o\n      LEFT JOIN AIHOL.RETAIL_SHOP.RT_STORES s USING (STORE_ID)\n      LEFT JOIN AIHOL.RETAIL_SHOP.RT_PRODUCTS p ON p.PRODUCT_ID = o.LEAD_PRODUCT_ID\n      LEFT JOIN AIHOL.RETAIL_SHOP.RT_RECEIPT_KEY k ON k.ORDER_ID = o.ORDER_ID\n      LEFT JOIN AIHOL.ANALYTICS.RT_RECEIPT_FIELDS f ON f.FILE_NAME = k.FILE_NAME\n     WHERE o.ORDER_ID = BASKET_ID\n$$;\n\n-- 3. The agent: sales questions through the semantic view, single baskets through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.RT_STORE_ASSISTANT\n  COMMENT = 'Agentic HOL - retail store assistant (RT-AI1)'\n  PROFILE = '{\"display_name\": \"Store Assistant\", \"color\": \"blue\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You help store and regional managers. Be brief, give numbers in pounds, and say which\n      region, store or month a figure is for.\n    orchestration: >\n      For sales, baskets, average basket or members by store, region, channel, category or month, use StoreSales.\n      If the user gives a basket or receipt ID (OR followed by digits), call BasketLookup.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: StoreSales\n        description: Retail sales, baskets, average basket and active members by store, region, channel, category, loyalty tier and month.\n    - tool_spec:\n        type: generic\n        name: BasketLookup\n        description: Returns one basket by ID with its store, value, lead product and the total read from its receipt image.\n        input_schema:\n          type: object\n          properties:\n            basket_id:\n              type: string\n              description: The basket ID, e.g. OR0000123\n          required: [basket_id]\n  tool_resources:\n    StoreSales:\n      semantic_view: AIHOL.ANALYTICS.RT_SALES_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    BasketLookup:\n      type: function\n      identifier: AIHOL.AGENTS.RT_BASKET_LOOKUP\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "RT-GOV1",
+   "title": "Protect shopper data, respect consent",
+   "persona": "Governance",
+   "minutes": 25,
+   "prerequisites": "RT-C0",
+   "optional": "",
+   "question": "Can analysts work with shopper data without seeing contact details, and can marketing only ever reach members who said yes?",
+   "build": [
+    "Table `GOVERNANCE.RT_MEMBERS`: your governed copy of the loyalty members",
+    "Masking policy `GOVERNANCE.RT_MASK_CONTACT` on email and phone",
+    "Row access policy `GOVERNANCE.RT_CONSENTED_ONLY`: only consenting members are visible outside the admin role"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.RT_MEMBERS as a copy of AIHOL.RETAIL_SHOP.RT_CUSTOMERS, and tell me which columns hold personal contact details.",
+     "sql": "",
+     "expect": "20,000 rows; EMAIL, PHONE, POSTCODE and DATE_OF_BIRTH flagged as personal data",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask contact details",
+     "body": "",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.RT_MASK_CONTACT for strings that shows the value only when the role AIHOL_ADMIN is in the session and '*** masked ***' otherwise, and apply it to EMAIL and PHONE on AIHOL.GOVERNANCE.RT_MEMBERS.",
+     "sql": "",
+     "expect": "the policy created and set on both columns",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Only reach members who said yes",
+     "body": "**Important:** the policies travel with the table: Analyst, agents and dashboards built on it inherit them.",
+     "where": "",
+     "prompt": "Create the row access policy AIHOL.GOVERNANCE.RT_CONSENTED_ONLY on a BOOLEAN that lets AIHOL_ADMIN see every row and any other role only rows where it's TRUE, and add it to AIHOL.GOVERNANCE.RT_MEMBERS on MARKETING_CONSENT. Then, with secondary roles off, switch to the role AIHOL_RESTRICTED and count the rows and show 5 emails.",
+     "sql": "",
+     "expect": "as AIHOL_RESTRICTED, only consenting members (about 72%) and every email masked",
+     "checkId": "rt_gov1_policies",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "rt",
+   "track": "Governance",
+   "sqlPath": "industries/rt/modules/rt-gov1_protect_shoppers/rt-gov1.sql",
+   "sql": "-- RT-GOV1 answer key: a governed copy of the members table with contact details masked by role,\n-- and marketing limited to members who consented\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.RT_MEMBERS AS SELECT * FROM AIHOL.RETAIL_SHOP.RT_CUSTOMERS;\n\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.RT_MASK_CONTACT AS (val STRING) RETURNS STRING ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE '*** masked ***' END;\nALTER TABLE AIHOL.GOVERNANCE.RT_MEMBERS MODIFY\n    COLUMN EMAIL SET MASKING POLICY AIHOL.GOVERNANCE.RT_MASK_CONTACT,\n    COLUMN PHONE SET MASKING POLICY AIHOL.GOVERNANCE.RT_MASK_CONTACT;\n\n-- marketing only sees members who said yes\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.RT_CONSENTED_ONLY AS (consent BOOLEAN) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR consent;\nALTER TABLE AIHOL.GOVERNANCE.RT_MEMBERS ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.RT_CONSENTED_ONLY ON (MARKETING_CONSENT);\n\n-- what the restricted role sees\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT CUSTOMER_ID, EMAIL, PHONE, MARKETING_CONSENT FROM AIHOL.GOVERNANCE.RT_MEMBERS LIMIT 5;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "rt sales sv",
+   "industry": "rt",
+   "sqlPath": "industries/rt/catchup/rt_sales_sv.sql",
+   "sql": "-- =====================================================\n-- RETAIL PACK - CATCH-UP SCRIPT\n-- RETAIL SALES SEMANTIC VIEW (what RT-DA2 builds)\n-- Run by the Fast-forward button when an attendee skipped RT-DA2 and needs RT_SALES_SV (RT-AI1).\n-- Safe to re-run. Keep in step with modules/rt-da2_ask_store_sales/rt-da2.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 1, 'Building the retail sales semantic view');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.RT_SALES_SV\n  TABLES (\n    orders AS AIHOL.RETAIL_SHOP.RT_ORDERS PRIMARY KEY (ORDER_ID) WITH SYNONYMS = ('baskets', 'transactions') COMMENT = 'One row per basket, store or online',\n    stores AS AIHOL.RETAIL_SHOP.RT_STORES PRIMARY KEY (STORE_ID) WITH SYNONYMS = ('shops') COMMENT = 'One row per store',\n    products AS AIHOL.RETAIL_SHOP.RT_PRODUCTS PRIMARY KEY (PRODUCT_ID) COMMENT = 'One row per product',\n    members AS AIHOL.RETAIL_SHOP.RT_CUSTOMERS PRIMARY KEY (CUSTOMER_ID) WITH SYNONYMS = ('customers', 'shoppers') COMMENT = 'One row per loyalty member'\n  )\n  RELATIONSHIPS (\n    order_store AS orders (STORE_ID) REFERENCES stores,\n    order_product AS orders (LEAD_PRODUCT_ID) REFERENCES products,\n    order_member AS orders (CUSTOMER_ID) REFERENCES members\n  )\n  FACTS (\n    orders.basket_value AS BASKET_VALUE\n  )\n  DIMENSIONS (\n    stores.region AS REGION, stores.store_name AS STORE_NAME, stores.format AS FORMAT,\n    orders.channel AS CHANNEL, products.category AS CATEGORY, members.loyalty_tier AS LOYALTY_TIER,\n    orders.order_month AS DATE_TRUNC('month', ORDERED_AT)\n  )\n  METRICS (\n    orders.sales AS SUM(BASKET_VALUE) WITH SYNONYMS = ('revenue', 'takings'),\n    orders.baskets AS COUNT(ORDER_ID),\n    orders.average_basket AS SUM(BASKET_VALUE) / NULLIF(COUNT(ORDER_ID), 0) WITH SYNONYMS = ('average basket value', 'ABV'),\n    orders.active_members AS COUNT(DISTINCT CUSTOMER_ID)\n  )\n  COMMENT = 'Retail sales: one definition of sales, baskets and members (RT-DA2)';\n",
+   "id": "rt_sales_sv",
+   "label": "Retail sales semantic view",
+   "detail": "RT_SALES_SV, the semantic view RT-DA2 builds (a few seconds)",
+   "modules": [
+    "RT-DA2"
+   ]
+  }
+ ],
+ "checks": {
+  "RT-DA1": [
+   {
+    "id": "rt_da1_insights",
+    "label": "Every review scored in RT_REVIEW_INSIGHTS",
+    "sql": "SELECT COUNT(*) >= 600 AND COUNT(TOPIC) >= 600 AS OK, COUNT(*) || ' reviews, ' || COUNT(DISTINCT TOPIC) || ' topics' AS DETAIL\n            FROM AIHOL.ANALYTICS.RT_REVIEW_INSIGHTS",
+    "hint": "Paste the scoring prompt: the table needs a SENTIMENT and a TOPIC for all 600 reviews."
+   }
+  ],
+  "RT-DA2": [
+   {
+    "id": "rt_da2_semantic_view",
+    "label": "Semantic view RT_SALES_SV created",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'RT_SALES_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'RT_SALES_SV found', 'RT_SALES_SV not found') AS DETAIL FROM $1",
+    "hint": "Paste the semantic view prompt; keep the name RT_SALES_SV in AIHOL.ANALYTICS."
+   },
+   {
+    "id": "rt_da2_semantic_query",
+    "label": "RT_SALES_SV answers sales by region",
+    "sql": "SELECT COUNT(*) >= 5 AS OK, COUNT(*) || ' regions returned' AS DETAIL FROM SEMANTIC_VIEW(\n              AIHOL.ANALYTICS.RT_SALES_SV DIMENSIONS stores.region METRICS orders.sales)",
+    "hint": "Keep the logical names from the prompt: table stores with dimension region, table orders with metric sales."
+   }
+  ],
+  "RT-AI1": [
+   {
+    "id": "rt_ai1_receipts",
+    "label": "Receipt images read into RT_RECEIPT_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' rows' AS DETAIL FROM AIHOL.ANALYTICS.RT_RECEIPT_FIELDS",
+    "hint": "Paste the receipt prompt: one row per image on @AIHOL.RETAIL_SHOP.RT_RECEIPTS."
+   },
+   {
+    "id": "rt_ai1_agent",
+    "label": "Agent RT_STORE_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'RT_STORE_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'RT_STORE_ASSISTANT found', 'RT_STORE_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish RT-DA2 (the semantic view), then paste the agent prompt."
+   }
+  ],
+  "RT-DS1": [
+   {
+    "id": "rt_ds1_features",
+    "label": "Member features built, with lapsed members labelled",
+    "sql": "SELECT COUNT(*) >= 15000 AND COUNT_IF(LAPSED) > 0 AS OK, COUNT(*) || ' members, ' || COUNT_IF(LAPSED) || ' lapsed' AS DETAIL\n            FROM AIHOL.ML.RT_MEMBER_FEATURES",
+    "hint": "Paste the features prompt; LAPSED is TRUE when a member has no basket on or after 2 August 2026."
+   },
+   {
+    "id": "rt_ds1_scored",
+    "label": "Every member has a lapse probability",
+    "sql": "SELECT COUNT(*) >= 15000 AND COUNT(LAPSE_PROBABILITY) = COUNT(*) AS OK, COUNT(*) || ' members scored' AS DETAIL\n            FROM AIHOL.ML.RT_LAPSE_SCORES",
+    "hint": "Train RT_LAPSE_MODEL, then paste the scoring prompt."
+   }
+  ],
+  "RT-GOV1": [
+   {
+    "id": "rt_gov1_policies",
+    "label": "Masking and row access policies protect RT_MEMBERS",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 2 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n                   COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n            FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.RT_MEMBERS', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the masking prompt (email and phone) and the consent prompt."
+   }
+  ]
+ },
+ "prereqs": {
+  "RT-AI1": [
+   {
+    "id": "rt_ai1_needs_sv",
+    "label": "RT-DA2's semantic view RT_SALES_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'RT_SALES_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'RT_SALES_SV found', 'RT_SALES_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish RT-DA2 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "rt-review-fixes",
+   "title": "Fix the products shoppers complain about",
+   "business": "Every business",
+   "question": "Which products are driving bad reviews, and what exactly is wrong with them?",
+   "outcome": "Every review scored for sentiment and topic, and a ranked list of products to fix, each with the reason in shoppers' own words.",
+   "roles": [
+    "Data Analyst"
+   ],
+   "steps": [
+    {
+     "code": "RT-C0",
+     "why": "See the reviews beside the products and baskets they belong to."
+    },
+    {
+     "code": "RT-DA1",
+     "why": "Score every review once with AI SQL and rank the products to fix."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "rt"
+  },
+  {
+   "id": "rt-win-back",
+   "title": "Win back shoppers before they lapse",
+   "business": "Every business",
+   "question": "Which loyalty members are about to stop shopping, and which of them can we legally contact?",
+   "outcome": "A lapse probability for every member, a model that explains what gives them away, and a win-back list limited to members who consented.",
+   "roles": [
+    "Data Scientist",
+    "Governance"
+   ],
+   "steps": [
+    {
+     "code": "RT-C0",
+     "why": "Understand members, baskets and channels."
+    },
+    {
+     "code": "RT-DS1",
+     "why": "Build features, train a classification model and score every member."
+    },
+    {
+     "code": "RT-GOV1",
+     "why": "Make sure only consenting members ever reach the marketing list."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "rt"
+  },
+  {
+   "id": "rt-store-manager-answers",
+   "title": "Answers for store managers in plain English",
+   "business": "Stores",
+   "question": "Can a store manager get sales answers and check a disputed receipt without raising a ticket?",
+   "outcome": "One trusted definition of sales in a semantic view, and a store assistant agent that answers sales questions and reads receipt images.",
+   "roles": [
+    "Data Analyst",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "RT-DA2",
+     "why": "Define sales, baskets and members once in a semantic view."
+    },
+    {
+     "code": "RT-AI1",
+     "why": "Read receipts with AI and build an agent on the semantic view."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "rt"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Loyalty members",
+      "detail": "20,000 synthetic shoppers",
+      "modules": [
+       "RT-C0"
+      ]
+     },
+     {
+      "name": "Baskets",
+      "detail": "400,000 store and online orders",
+      "modules": [
+       "RT-C0",
+       "RT-DS1"
+      ]
+     },
+     {
+      "name": "Reviews and receipts",
+      "detail": "AI-written reviews, receipt images",
+      "modules": [
+       "RT-DA1",
+       "RT-AI1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "AI SQL on text and images",
+    "items": [
+     {
+      "name": "Review insights",
+      "detail": "sentiment, topic and issues per review",
+      "modules": [
+       "RT-DA1"
+      ]
+     },
+     {
+      "name": "Receipt fields",
+      "detail": "store, total and items read from images",
+      "modules": [
+       "RT-AI1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition of sales",
+    "items": [
+     {
+      "name": "Semantic view",
+      "detail": "sales, baskets, members by store and channel",
+      "modules": [
+       "RT-DA2"
+      ]
+     },
+     {
+      "name": "Lapsing members",
+      "detail": "a model scores who is about to stop shopping",
+      "modules": [
+       "RT-DS1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for store and marketing teams",
+    "items": [
+     {
+      "name": "Store assistant agent",
+      "detail": "sales questions and receipt checks in plain English",
+      "modules": [
+       "RT-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Shopper data protected by role",
+   "icon": "ShieldCheck",
+   "detail": "contact details masked for analysts, consent respected for marketing",
+   "modules": [
+    "RT-GOV1"
+   ]
+  },
+  "intro": "Shoppers, stores, products and baskets are generated in the account at install, then every persona works from one governed copy: analysts, data scientists, AI builders and governance.",
+  "points": [
+   {
+    "title": "One copy of the shopper",
+    "body": "Loyalty, baskets and reviews join on the member number, so every team sees the same customer."
+   },
+   {
+    "title": "Unstructured data is just more data",
+    "body": "Reviews and receipt images sit beside the tables and are queried with AI SQL, not exported to another tool."
+   },
+   {
+    "title": "The semantic view is the shared language",
+    "body": "Sales, baskets and lapsing members are defined once and reused by Analyst, agents and dashboards."
+   },
+   {
+    "title": "Personal data is protected where it lives",
+    "body": "Contact details are masked by role, so the same table is safe for analysts and marketers."
+   }
+  ]
+ },
+ "pathways": {
+  "Data Analyst": {
+   "blurb": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English.",
+   "modules": [
+    "RT-C0",
+    "RT-DA1",
+    "RT-DA2"
+   ]
+  },
+  "Data Scientist": {
+   "blurb": "Find the loyalty members about to stop shopping, and explain why, before marketing spends on the wrong people.",
+   "modules": [
+    "RT-C0",
+    "RT-DS1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a store assistant that answers sales questions and reads receipt images, on the same governed data.",
+   "modules": [
+    "RT-C0",
+    "RT-DA2",
+    "RT-AI1"
+   ]
+  },
+  "Governance": {
+   "blurb": "Let analysts work with shopper data without seeing contact details, and prove marketing only reaches members who consented.",
+   "modules": [
+    "RT-C0",
+    "RT-GOV1"
+   ]
+  }
+ }
+}
